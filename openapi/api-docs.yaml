@@ -1,0 +1,109 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8281/monitoring
+  description: Generated server url
+paths:
+  /api/createReport:
+    post:
+      tags:
+      - Monitoring
+      operationId: createReport
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDto'
+  /api/getReports:
+    get:
+      tags:
+      - Monitoring
+      operationId: getReports
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportListDto'
+  /api/getReport:
+    get:
+      tags:
+      - Monitoring
+      operationId: getReport
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDto'
+components:
+  schemas:
+    CreateReportRequest:
+      required:
+      - fromDate
+      - name
+      - toDate
+      - type
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        fromDate:
+          type: string
+          format: date
+        toDate:
+          type: string
+          format: date
+    ReportDto:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        fromDate:
+          type: string
+          format: date
+        toDate:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - COMPLETED
+          - FAILED
+          - CANCELLED
+    ReportListDto:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int32
+        totalNotFiltered:
+          type: integer
+          format: int32
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportDto'

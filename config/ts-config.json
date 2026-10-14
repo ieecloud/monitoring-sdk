@@ -1,0 +1,7 @@
+{
+  "npmName": "@iee/monitoring-sdk",
+  "npmVersion": "1.0.0",
+  "supportsES6": true,
+  "typescriptThreePlus": true,
+  "modelPropertyNaming": "original"
+}
