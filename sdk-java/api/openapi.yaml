@@ -1,0 +1,81 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- description: Generated server url
+  url: http://localhost:8281/monitoring
+paths:
+  /api/reports:
+    get:
+      operationId: getReports
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerListDto"
+          description: OK
+      tags:
+      - Monitoring
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    ServerDto:
+      example:
+        disk: disk
+        name: name
+        cpu: cpu
+        id: id
+        state: state
+        type: type
+        ram: ram
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        state:
+          type: string
+        ram:
+          type: string
+        cpu:
+          type: string
+        disk:
+          type: string
+      type: object
+    ServerListDto:
+      example:
+        total: 0
+        rows:
+        - disk: disk
+          name: name
+          cpu: cpu
+          id: id
+          state: state
+          type: type
+          ram: ram
+        - disk: disk
+          name: name
+          cpu: cpu
+          id: id
+          state: state
+          type: type
+          ram: ram
+        totalNotFiltered: 6
+      properties:
+        total:
+          format: int32
+          type: integer
+        totalNotFiltered:
+          format: int32
+          type: integer
+        rows:
+          items:
+            $ref: "#/components/schemas/ServerDto"
+          type: array
+      type: object
+

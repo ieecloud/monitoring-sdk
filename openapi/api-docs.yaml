@@ -6,6 +6,169 @@ servers:
 - url: http://localhost:8281/monitoring
   description: Generated server url
 paths:
+  /api/searchEvents:
+    post:
+      tags:
+      - Monitoring
+      operationId: searchEvents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventSearchRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSearchResponse'
+  /api/queryIndicatorData:
+    post:
+      tags:
+      - Monitoring
+      operationId: queryIndicatorData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryIndicatorDataRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryIndicatorDataResponse'
+  /api/queryControlAreaThresholds:
+    post:
+      tags:
+      - Monitoring
+      operationId: queryControlAreaThresholds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryControlAreaThresholdsRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryControlAreaThresholdsResponse'
+  /api/queryControlAreaThresholdCoverage:
+    post:
+      tags:
+      - Monitoring
+      operationId: queryControlAreaThresholdCoverage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryControlAreaThresholdCoverageRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryControlAreaThresholdCoverageResponse'
+  /api/putIndicatorData:
+    post:
+      tags:
+      - Monitoring
+      operationId: putIndicatorData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutIndicatorDataRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/getLatestIndicatorDataWithThresholds:
+    post:
+      tags:
+      - Monitoring
+      operationId: getLatestIndicatorDataWithThresholds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LatestIndicatorDataRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LatestIndicatorDataResponse'
+  /api/getIndicatorDataFreshness:
+    post:
+      tags:
+      - Monitoring
+      operationId: getIndicatorDataFreshness
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LatestIndicatorDataRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDataFreshnessResponse'
+  /api/getIncidents:
+    post:
+      tags:
+      - Monitoring
+      operationId: getIncidents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetIncidentsRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetIncidentsResponse'
+  /api/deleteReportByCode:
+    post:
+      tags:
+      - Monitoring
+      operationId: deleteReportByCode
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: reportCode
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
   /api/createReport:
     post:
       tags:
@@ -24,11 +187,53 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReportDto'
+  /api/admin/reloadObjectSources:
+    post:
+      tags:
+      - admin-controller
+      operationId: reloadObjectSources
+      responses:
+        "200":
+          description: OK
+  /api/getStates:
+    get:
+      tags:
+      - Monitoring
+      operationId: getStates
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: parentElemCode
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: elemCode
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetStatesResponse'
   /api/getReports:
     get:
       tags:
       - Monitoring
       operationId: getReports
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
       responses:
         "200":
           description: OK
@@ -36,11 +241,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReportListDto'
-  /api/getReport:
+  /api/getReportByCode:
     get:
       tags:
       - Monitoring
-      operationId: getReport
+      operationId: getReportByCode
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: reportCode
+        in: query
+        required: true
+        schema:
+          type: string
       responses:
         "200":
           description: OK
@@ -48,16 +264,825 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReportDto'
+  /api/getObjects:
+    get:
+      tags:
+      - Monitoring
+      operationId: getObjects
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ObjectListRow'
+  /api/getIncidentById:
+    get:
+      tags:
+      - Monitoring
+      operationId: getIncidentById
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetIncidentByIdResponse'
+  /api/getEventFacets:
+    get:
+      tags:
+      - Monitoring
+      operationId: getEventFacets
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventFacetsResponse'
+  /api/getEventById:
+    get:
+      tags:
+      - Monitoring
+      operationId: getEventById
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: objCode
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDto'
+  /api/getDeviations:
+    get:
+      tags:
+      - Monitoring
+      operationId: getDeviations
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: incidentCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDeviationsResponse'
+  /api/getDeviationById:
+    get:
+      tags:
+      - Monitoring
+      operationId: getDeviationById
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviationDto'
+  /api/getControlAreas:
+    get:
+      tags:
+      - Monitoring
+      operationId: getControlAreas
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ControlAreasResponse'
+  /api/getConclusions:
+    get:
+      tags:
+      - Monitoring
+      operationId: getConclusions
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: incidentCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetConclusionsResponse'
+  /api/getConclusionById:
+    get:
+      tags:
+      - Monitoring
+      operationId: getConclusionById
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConclusionDto'
+  /api/downloadReport:
+    get:
+      tags:
+      - Monitoring
+      operationId: downloadReport
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: reportCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: format
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
 components:
   schemas:
+    EventResourceDto:
+      type: object
+      properties:
+        type:
+          type: string
+        id:
+          type: string
+    EventSearchRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+          description: Optional monitoring object code. Omit to use the central database.
+        from:
+          type: string
+          description: Inclusive timestamp; defaults to 24 hours before to.
+          format: date-time
+        to:
+          type: string
+          description: Exclusive timestamp; defaults to now. Cursors preserve the
+            original period.
+          format: date-time
+        severities:
+          type: array
+          items:
+            type: string
+        eventTypes:
+          type: array
+          items:
+            type: string
+        traceId:
+          type: string
+        text:
+          type: string
+        resource:
+          $ref: '#/components/schemas/EventResourceDto'
+        attributes:
+          type: object
+          additionalProperties:
+            type: object
+        limit:
+          type: integer
+          description: "Page size, from 1 to 1000; default 100."
+          format: int32
+        cursor:
+          type: string
+        dataset:
+          type: string
+    EventDto:
+      type: object
+      properties:
+        id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        severity:
+          type: string
+        message:
+          type: string
+        eventType:
+          type: string
+        traceId:
+          type: string
+        spanId:
+          type: string
+        resource:
+          $ref: '#/components/schemas/EventResourceDto'
+        attributes:
+          type: object
+          additionalProperties:
+            type: object
+        dataset:
+          type: string
+    EventSearchResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventDto'
+        nextCursor:
+          type: string
+    QueryIndicatorDataRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        elemCodes:
+          type: array
+          items:
+            type: string
+        indicators:
+          type: array
+          items:
+            type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        from:
+          type: string
+          description: "First day to include, starting at 00:00 UTC."
+          format: date
+        to:
+          type: string
+          description: "Last day to include, including the entire day in UTC. May\
+            \ equal from."
+          format: date
+        aggregations:
+          type: array
+          description: "Optional aggregates. Without interval, calculated over the\
+            \ entire period from the start of from through the end of to (UTC)."
+          items:
+            type: string
+            description: "Optional aggregates. Without interval, calculated over the\
+              \ entire period from the start of from through the end of to (UTC)."
+            enum:
+            - min
+            - max
+            - avg
+            - sum
+            - count
+            - median
+            - p50
+            - p90
+            - p95
+            - p99
+            - stddev
+            - variance
+            - first
+            - last
+            - delta
+            - range
+            - rms
+            - firstTime
+            - lastTime
+          enum:
+          - min
+          - max
+          - avg
+          - sum
+          - count
+          - median
+          - p50
+          - p90
+          - p95
+          - p99
+          - stddev
+          - variance
+          - first
+          - last
+          - delta
+          - range
+          - rms
+          - firstTime
+          - lastTime
+        interval:
+          type: string
+          description: "Optional positive time bucket, e.g. 15m, 1h, 1d, 1w, 1M or\
+            \ 1 day. Defaults to median when aggregations are omitted."
+        groupBy:
+          type: array
+          description: "Optional grouping: omitted = [elemCode], [] = combine selected\
+            \ elements. Indicators always have separate series."
+          items:
+            type: string
+            description: "Optional grouping: omitted = [elemCode], [] = combine selected\
+              \ elements. Indicators always have separate series."
+            enum:
+            - elemCode
+          enum:
+          - elemCode
+    IndicatorSeriesDto:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        indicator:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        data:
+          type: array
+          items:
+            type: array
+            items:
+              type: object
+        aggregation:
+          type: string
+          description: "Aggregate name; omitted for legacy queries. firstTime and\
+            \ lastTime values are timestamps, count values are integers."
+    QueryIndicatorDataResponse:
+      type: object
+      properties:
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorSeriesDto'
+    QueryControlAreaThresholdsRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        elemCodes:
+          type: array
+          items:
+            type: string
+        indicators:
+          type: array
+          items:
+            type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+    ControlAreaThresholdCheckDto:
+      type: object
+      properties:
+        indicator:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ThresholdRangePointDto'
+    ControlAreaThresholdRowDto:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaThresholdCheckDto'
+    QueryControlAreaThresholdsResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaThresholdRowDto'
+    ThresholdRangePointDto:
+      type: object
+      properties:
+        time:
+          type: string
+          format: date-time
+        norm:
+          type: array
+          items:
+            type: object
+        warn:
+          type: array
+          items:
+            type: object
+    QueryControlAreaThresholdCoverageRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        controlAreaCode:
+          type: string
+        from:
+          type: string
+          description: "First included day, starting at 00:00 UTC."
+          format: date
+        to:
+          type: string
+          description: Last included day; the entire UTC day is included.
+          format: date
+        interval:
+          type: string
+          description: Calendar bucket in UTC. Defaults to day; min means minute.
+            At most 31 buckets per period; use a larger interval otherwise.
+          enum:
+          - min
+          - minute
+          - hour
+          - day
+          - week
+          - month
+          - quarter
+          - year
+    ControlAreaThresholdCoverageCheckDto:
+      type: object
+      properties:
+        indicator:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ThresholdCoveragePointDto'
+    ControlAreaThresholdCoverageRowDto:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaThresholdCoverageCheckDto'
+    QueryControlAreaThresholdCoverageResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaThresholdCoverageRowDto'
+    ThresholdCoveragePointDto:
+      type: object
+      properties:
+        time:
+          type: string
+          description: "Calendar bucket start in UTC, possibly before the requested\
+            \ first day."
+          format: date-time
+        hasNorm:
+          type: boolean
+          description: A norm with at least one finite bound covers the entire requested
+            part of the bucket.
+        hasWarn:
+          type: boolean
+          description: A warn with at least one finite bound covers the entire requested
+            part of the bucket.
+    PutIndicatorDataRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        elemCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        indicators:
+          type: array
+          items:
+            type: string
+        data:
+          type: array
+          items:
+            type: array
+            items:
+              type: object
+    LatestIndicatorDataRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        elemCodes:
+          type: array
+          items:
+            type: string
+    LatestIndicatorDataDto:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        value:
+          type: object
+        time:
+          type: string
+          format: date-time
+        norm:
+          type: array
+          items:
+            type: object
+        warn:
+          type: array
+          items:
+            type: object
+        state:
+          type: string
+    LatestIndicatorDataResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/LatestIndicatorDataDto'
+        counts:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+    IndicatorDataFreshnessResponse:
+      type: object
+      properties:
+        evaluatedAt:
+          type: string
+          format: date-time
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorDataFreshnessRow'
+        counts:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+    IndicatorDataFreshnessRow:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        value:
+          type: object
+        time:
+          type: string
+          format: date-time
+        ageSeconds:
+          type: integer
+          format: int64
+        normSeconds:
+          type: integer
+          format: int64
+        warnSeconds:
+          type: integer
+          format: int64
+        state:
+          type: string
+    GetIncidentsRequest:
+      required:
+      - objCode
+      type: object
+      properties:
+        objCode:
+          type: string
+          description: Required monitoring object code selecting the data source.
+        elemCode:
+          type: string
+          description: Optional element code; null or blank means no restriction.
+        parentElemCode:
+          type: string
+          description: Element and all descendants; null or blank means no restriction.
+            Combined with elemCode as an intersection.
+        statusCodes:
+          type: array
+          items:
+            type: string
+        typeCodes:
+          type: array
+          items:
+            type: string
+        from:
+          type: string
+          description: Inclusive lower bound for overlap; null or an empty string
+            means no lower bound.
+          format: date-time
+        to:
+          type: string
+          description: Inclusive upper bound for overlap; null or an empty string
+            means no upper bound.
+          format: date-time
+        offset:
+          type: integer
+          description: Nonnegative row offset; default 0.
+          format: int32
+        limit:
+          type: integer
+          description: Page size from 1 to 1000; default 100.
+          format: int32
+        excludeStatusCodes:
+          type: array
+          description: Statuses to exclude; null or empty means no exclusion. Applied
+            together with statusCodes.
+          items:
+            type: string
+            description: Statuses to exclude; null or empty means no exclusion. Applied
+              together with statusCodes.
+        hasConclusions:
+          type: boolean
+          description: "true: only incidents with conclusions; false: without conclusions;\
+            \ null: no restriction."
+    GetIncidentsResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/IncidentDto'
+    IncidentCounts:
+      type: object
+      properties:
+        deviations:
+          type: integer
+          format: int64
+        activeDeviations:
+          type: integer
+          format: int64
+        conclusions:
+          type: integer
+          format: int64
+    IncidentDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        description:
+          type: string
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        typeCode:
+          type: string
+        statusCode:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        counts:
+          $ref: '#/components/schemas/IncidentCounts'
     CreateReportRequest:
       required:
       - fromDate
       - name
+      - objCode
       - toDate
       - type
       type: object
       properties:
+        objCode:
+          type: string
         name:
           type: string
         type:
@@ -72,20 +1097,16 @@ components:
       type: object
       properties:
         id:
+          type: integer
+          format: int32
+        code:
           type: string
-        title:
+        name:
           type: string
-        author:
+        requestedBy:
           type: string
-        fromDate:
+        type:
           type: string
-          format: date
-        toDate:
-          type: string
-          format: date
-        createdAt:
-          type: string
-          format: date-time
         status:
           type: string
           enum:
@@ -94,6 +1115,39 @@ components:
           - COMPLETED
           - FAILED
           - CANCELLED
+        fromDate:
+          type: string
+          format: date
+        toDate:
+          type: string
+          format: date
+        cdate:
+          type: string
+          format: date-time
+        mdate:
+          type: string
+          format: date-time
+    ElementStateDto:
+      type: object
+      properties:
+        elemCode:
+          type: string
+        state:
+          type: string
+        countNotNorm:
+          type: integer
+          format: int32
+        dataStatus:
+          type: string
+        thresholdStatus:
+          type: string
+    GetStatesResponse:
+      type: object
+      properties:
+        states:
+          type: array
+          items:
+            $ref: '#/components/schemas/ElementStateDto'
     ReportListDto:
       type: object
       properties:
@@ -107,3 +1161,196 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ReportDto'
+    Location:
+      type: object
+      properties:
+        address:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    ObjectListRow:
+      type: object
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        orgCode:
+          type: string
+        cdate:
+          type: string
+          format: date-time
+        mdate:
+          type: string
+          format: date-time
+        location:
+          $ref: '#/components/schemas/Location'
+    DeviationDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        description:
+          type: string
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        typeCode:
+          type: string
+        statusCode:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        incidentId:
+          type: integer
+          format: int64
+    GetIncidentByIdResponse:
+      type: object
+      properties:
+        incident:
+          $ref: '#/components/schemas/IncidentDto'
+        deviations:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeviationDto'
+    EventFacetsResponse:
+      type: object
+      properties:
+        severities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Value'
+        eventTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Value'
+        resourceTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Value'
+        datasets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Value'
+        attributeKeys:
+          type: array
+          items:
+            $ref: '#/components/schemas/Value'
+        attributeValues:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/Value'
+    Value:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+    GetDeviationsResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeviationDto'
+    ControlAreaCheckDto:
+      type: object
+      properties:
+        indicator:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        totalElementsCount:
+          type: integer
+          format: int32
+        controlledElementsCount:
+          type: integer
+          format: int32
+        withNormsCount:
+          type: integer
+          format: int32
+    ControlAreaDto:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaCheckDto'
+    ControlAreasResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ControlAreaDto'
+    ConclusionDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        description:
+          type: string
+        statusCode:
+          type: string
+        docId:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    GetConclusionsResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConclusionDto'
