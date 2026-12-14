@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { LogEntry } from './LogEntry';
+import {
+    LogEntryFromJSON,
+    LogEntryFromJSONTyped,
+    LogEntryToJSON,
+    LogEntryToJSONTyped,
+} from './LogEntry';
+
 /**
  * 
  * @export
@@ -79,6 +87,12 @@ export interface ReportDto {
      * @memberof ReportDto
      */
     mdate?: Date;
+    /**
+     * 
+     * @type {Array<LogEntry>}
+     * @memberof ReportDto
+     */
+    logs?: Array<LogEntry>;
 }
 
 
@@ -122,6 +136,7 @@ export function ReportDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'toDate': json['toDate'] == null ? undefined : (new Date(json['toDate'])),
         'cdate': json['cdate'] == null ? undefined : (new Date(json['cdate'])),
         'mdate': json['mdate'] == null ? undefined : (new Date(json['mdate'])),
+        'logs': json['logs'] == null ? undefined : ((json['logs'] as Array<any>).map(LogEntryFromJSON)),
     };
 }
 
@@ -146,6 +161,7 @@ export function ReportDtoToJSONTyped(value?: ReportDto | null, ignoreDiscriminat
         'toDate': value['toDate'] == null ? value['toDate'] : value['toDate'].toISOString().substring(0,10),
         'cdate': value['cdate'] == null ? value['cdate'] : value['cdate'].toISOString(),
         'mdate': value['mdate'] == null ? value['mdate'] : value['mdate'].toISOString(),
+        'logs': value['logs'] == null ? undefined : ((value['logs'] as Array<any>).map(LogEntryToJSON)),
     };
 }
 

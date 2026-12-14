@@ -16,6 +16,7 @@ Name | Type
 `toDate` | Date
 `cdate` | Date
 `mdate` | Date
+`logs` | [Array&lt;LogEntry&gt;](LogEntry.md)
 
 ## Example
 
@@ -34,6 +35,7 @@ const example = {
   "toDate": null,
   "cdate": null,
   "mdate": null,
+  "logs": null,
 } satisfies ReportDto
 
 console.log(example)

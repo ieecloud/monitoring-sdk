@@ -17,6 +17,8 @@ Name | Type
 `limit` | number
 `excludeStatusCodes` | Array&lt;string&gt;
 `hasConclusions` | boolean
+`deviationCode` | string
+`conclusionCode` | string
 
 ## Example
 
@@ -36,6 +38,8 @@ const example = {
   "limit": null,
   "excludeStatusCodes": null,
   "hasConclusions": null,
+  "deviationCode": null,
+  "conclusionCode": null,
 } satisfies GetIncidentsRequest
 
 console.log(example)

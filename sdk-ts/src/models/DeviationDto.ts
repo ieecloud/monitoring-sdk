@@ -69,6 +69,12 @@ export interface DeviationDto {
     statusCode?: string;
     /**
      * 
+     * @type {string}
+     * @memberof DeviationDto
+     */
+    severityCode?: string;
+    /**
+     * 
      * @type {Date}
      * @memberof DeviationDto
      */
@@ -124,6 +130,7 @@ export function DeviationDtoFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'dimensions': json['dimensions'] == null ? undefined : json['dimensions'],
         'typeCode': json['typeCode'] == null ? undefined : json['typeCode'],
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
+        'severityCode': json['severityCode'] == null ? undefined : json['severityCode'],
         'startTime': json['startTime'] == null ? undefined : (new Date(json['startTime'])),
         'endTime': json['endTime'] == null ? undefined : (new Date(json['endTime'])),
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
@@ -151,6 +158,7 @@ export function DeviationDtoToJSONTyped(value?: DeviationDto | null, ignoreDiscr
         'dimensions': value['dimensions'],
         'typeCode': value['typeCode'],
         'statusCode': value['statusCode'],
+        'severityCode': value['severityCode'],
         'startTime': value['startTime'] == null ? value['startTime'] : value['startTime'].toISOString(),
         'endTime': value['endTime'] == null ? value['endTime'] : value['endTime'].toISOString(),
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),

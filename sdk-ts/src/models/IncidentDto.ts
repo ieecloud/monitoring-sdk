@@ -77,6 +77,18 @@ export interface IncidentDto {
     statusCode?: string;
     /**
      * 
+     * @type {string}
+     * @memberof IncidentDto
+     */
+    resolutionCode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof IncidentDto
+     */
+    severityCode?: string;
+    /**
+     * 
      * @type {Date}
      * @memberof IncidentDto
      */
@@ -132,6 +144,8 @@ export function IncidentDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'dimensions': json['dimensions'] == null ? undefined : json['dimensions'],
         'typeCode': json['typeCode'] == null ? undefined : json['typeCode'],
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
+        'resolutionCode': json['resolutionCode'] == null ? undefined : json['resolutionCode'],
+        'severityCode': json['severityCode'] == null ? undefined : json['severityCode'],
         'startTime': json['startTime'] == null ? undefined : (new Date(json['startTime'])),
         'endTime': json['endTime'] == null ? undefined : (new Date(json['endTime'])),
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
@@ -159,6 +173,8 @@ export function IncidentDtoToJSONTyped(value?: IncidentDto | null, ignoreDiscrim
         'dimensions': value['dimensions'],
         'typeCode': value['typeCode'],
         'statusCode': value['statusCode'],
+        'resolutionCode': value['resolutionCode'],
+        'severityCode': value['severityCode'],
         'startTime': value['startTime'] == null ? value['startTime'] : value['startTime'].toISOString(),
         'endTime': value['endTime'] == null ? value['endTime'] : value['endTime'].toISOString(),
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),

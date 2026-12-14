@@ -6,6 +6,62 @@ servers:
 - url: http://localhost:8281/monitoring
   description: Generated server url
 paths:
+  /api/updateIncidentStatus:
+    post:
+      tags:
+      - Monitoring
+      operationId: updateIncidentStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateIncidentStatusRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentDto'
+  /api/updateDeviationStatus:
+    post:
+      tags:
+      - Monitoring
+      operationId: updateDeviationStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDeviationStatusRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviationDto'
+  /api/startJob:
+    post:
+      tags:
+      - Monitoring
+      operationId: startJob
+      parameters:
+      - name: request
+        in: query
+        required: true
+        schema:
+          type: object
+          additionalProperties:
+            type: string
+      responses:
+        "202":
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
   /api/searchEvents:
     post:
       tags:
@@ -146,6 +202,58 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetIncidentsResponse'
+  /api/getConclusions:
+    get:
+      tags:
+      - Monitoring
+      operationId: getConclusions_1
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: incidentCode
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetConclusionsResponse'
+    post:
+      tags:
+      - Monitoring
+      operationId: getConclusions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetConclusionsRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetConclusionsResponse'
   /api/deleteReportByCode:
     post:
       tags:
@@ -169,6 +277,24 @@ paths:
             application/json:
               schema:
                 type: boolean
+  /api/deleteIndicatorData:
+    post:
+      tags:
+      - Monitoring
+      operationId: deleteIndicatorData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteIndicatorDataRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteIndicatorDataResponse'
   /api/createReport:
     post:
       tags:
@@ -187,6 +313,40 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReportDto'
+  /api/admin/sqlLog:
+    get:
+      tags:
+      - admin-controller
+      operationId: sqlLog_1
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SqlLogState'
+    post:
+      tags:
+      - admin-controller
+      operationId: sqlLog
+      parameters:
+      - name: jobsEnabled
+        in: query
+        required: false
+        schema:
+          type: boolean
+      - name: routineEnabled
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SqlLogState'
   /api/admin/reloadObjectSources:
     post:
       tags:
@@ -278,6 +438,120 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ObjectListRow'
+  /api/getJobs:
+    get:
+      tags:
+      - Monitoring
+      operationId: getJobs
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Job'
+  /api/getJobRun:
+    get:
+      tags:
+      - Monitoring
+      operationId: getJobRun
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+  /api/getJobLog:
+    get:
+      tags:
+      - Monitoring
+      operationId: getJobLog
+      parameters:
+      - name: objCode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: code
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+            enum:
+            - QUEUED
+            - RUNNING
+            - SUCCEEDED
+            - FAILED
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: requestedAt
+          enum:
+          - requestedAt
+          - startedAt
+          - finishedAt
+          - status
+          - progress
+      - name: direction
+        in: query
+        required: false
+        schema:
+          type: string
+          default: DESC
+          enum:
+          - ASC
+          - DESC
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 50
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
   /api/getIncidentById:
     get:
       tags:
@@ -421,41 +695,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ControlAreasResponse'
-  /api/getConclusions:
-    get:
-      tags:
-      - Monitoring
-      operationId: getConclusions
-      parameters:
-      - name: objCode
-        in: query
-        required: true
-        schema:
-          type: string
-      - name: incidentCode
-        in: query
-        required: true
-        schema:
-          type: string
-      - name: offset
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-      - name: limit
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GetConclusionsResponse'
   /api/getConclusionById:
     get:
       tags:
@@ -511,6 +750,201 @@ paths:
                 format: binary
 components:
   schemas:
+    UpdateIncidentStatusRequest:
+      required:
+      - id
+      - objCode
+      - statusCode
+      type: object
+      properties:
+        objCode:
+          type: string
+          description: Required monitoring object code selecting the data source.
+        id:
+          type: integer
+          description: Incident id.
+          format: int64
+        statusCode:
+          type: string
+          description: "Target status: open, in_progress or closed."
+        resolutionCode:
+          type: string
+          description: "Required when status is closed: resolved, not_actual or rejected.\
+            \ Must be empty otherwise."
+        comment:
+          type: string
+          description: Optional note appended to the incident description. Blank leaves
+            the description unchanged.
+    IncidentCounts:
+      type: object
+      properties:
+        deviations:
+          type: integer
+          format: int64
+        activeDeviations:
+          type: integer
+          format: int64
+        conclusions:
+          type: integer
+          format: int64
+    IncidentDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        description:
+          type: string
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        typeCode:
+          type: string
+        statusCode:
+          type: string
+        resolutionCode:
+          type: string
+        severityCode:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        counts:
+          $ref: '#/components/schemas/IncidentCounts'
+    UpdateDeviationStatusRequest:
+      required:
+      - id
+      - objCode
+      - statusCode
+      type: object
+      properties:
+        objCode:
+          type: string
+          description: Required monitoring object code selecting the data source.
+        id:
+          type: integer
+          description: Deviation id.
+          format: int64
+        statusCode:
+          type: string
+          description: "Target status: ongoing or resolved."
+        comment:
+          type: string
+          description: Optional note appended to the deviation description. Blank
+            leaves the description unchanged.
+    DeviationDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        description:
+          type: string
+        elemCode:
+          type: string
+        indicatorCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+        typeCode:
+          type: string
+        statusCode:
+          type: string
+        severityCode:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        incidentId:
+          type: integer
+          format: int64
+    LogEntry:
+      type: object
+      properties:
+        timestamp:
+          type: string
+        level:
+          type: string
+        message:
+          type: string
+    Run:
+      type: object
+      properties:
+        id:
+          type: string
+        fishTaggingId:
+          type: string
+        objCode:
+          type: string
+        jobCode:
+          type: string
+        trigger:
+          type: string
+          enum:
+          - MANUAL
+          - SCHEDULED
+        status:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+        requestedAt:
+          type: string
+        startedAt:
+          type: string
+        finishedAt:
+          type: string
+        durationMs:
+          type: integer
+          format: int64
+        progress:
+          type: integer
+          format: int32
+        message:
+          type: string
+        result:
+          type: string
+        error:
+          type: string
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/LogEntry'
+        parameters:
+          type: object
+          additionalProperties:
+            type: string
     EventResourceDto:
       type: object
       properties:
@@ -862,16 +1296,26 @@ components:
           type: object
           additionalProperties:
             type: string
+            description: "momCode and indicatorTypeCode select the journal, as in\
+              \ queryIndicatorData."
+          description: "momCode and indicatorTypeCode select the journal, as in queryIndicatorData."
         indicators:
           type: array
+          description: "Journal columns to write, in the same order as the values\
+            \ of each data row."
           items:
             type: string
+            description: "Journal columns to write, in the same order as the values\
+              \ of each data row."
         data:
           type: array
+          description: "Rows [time, value...]. Time is ISO-8601. Values follow indicators\
+            \ and use the display units returned by queryIndicatorData."
           items:
             type: array
-            items:
-              type: object
+            description: "Rows [time, value...]. Time is ISO-8601. Values follow indicators\
+              \ and use the display units returned by queryIndicatorData."
+            items: {}
     LatestIndicatorDataRequest:
       type: object
       properties:
@@ -1014,6 +1458,14 @@ components:
           type: boolean
           description: "true: only incidents with conclusions; false: without conclusions;\
             \ null: no restriction."
+        deviationCode:
+          type: string
+          description: Optional deviation code. Returns the incident that owns this
+            deviation.
+        conclusionCode:
+          type: string
+          description: Optional conclusion code. Returns incidents linked to this
+            conclusion.
     GetIncidentsResponse:
       type: object
       properties:
@@ -1024,19 +1476,59 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/IncidentDto'
-    IncidentCounts:
+    GetConclusionsRequest:
+      required:
+      - objCode
       type: object
       properties:
-        deviations:
+        objCode:
+          type: string
+          description: Required monitoring object code selecting the data source.
+        incidentCode:
+          type: string
+          description: Optional incident code. Null or blank returns conclusions of
+            the object.
+        statusCodes:
+          type: array
+          items:
+            type: string
+        excludeStatusCodes:
+          type: array
+          description: Statuses to exclude; null or empty means no exclusion. Applied
+            together with statusCodes.
+          items:
+            type: string
+            description: Statuses to exclude; null or empty means no exclusion. Applied
+              together with statusCodes.
+        from:
+          type: string
+          description: Inclusive lower bound of cdate; null means no lower bound.
+          format: date-time
+        to:
+          type: string
+          description: Inclusive upper bound of cdate; null means no upper bound.
+          format: date-time
+        offset:
+          type: integer
+          description: Nonnegative row offset; default 0.
+          format: int32
+        limit:
+          type: integer
+          description: Page size from 1 to 1000; default 100.
+          format: int32
+        sort:
+          type: string
+          description: "cdate, mdate, code or status. Default cdate."
+        direction:
+          type: string
+          description: asc or desc. Default desc.
+    ConclusionCounts:
+      type: object
+      properties:
+        incidents:
           type: integer
           format: int64
-        activeDeviations:
-          type: integer
-          format: int64
-        conclusions:
-          type: integer
-          format: int64
-    IncidentDto:
+    ConclusionDto:
       type: object
       properties:
         id:
@@ -1046,24 +1538,11 @@ components:
           type: string
         description:
           type: string
-        elemCode:
-          type: string
-        indicatorCode:
-          type: string
-        dimensions:
-          type: object
-          additionalProperties:
-            type: string
-        typeCode:
-          type: string
         statusCode:
           type: string
-        startTime:
-          type: string
-          format: date-time
-        endTime:
-          type: string
-          format: date-time
+        docId:
+          type: integer
+          format: int64
         createdAt:
           type: string
           format: date-time
@@ -1071,7 +1550,68 @@ components:
           type: string
           format: date-time
         counts:
-          $ref: '#/components/schemas/IncidentCounts'
+          $ref: '#/components/schemas/ConclusionCounts'
+    GetConclusionsResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConclusionDto'
+    DeleteIndicatorDataRequest:
+      type: object
+      properties:
+        objCode:
+          type: string
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+            description: "momCode and indicatorTypeCode select the journal, as in\
+              \ queryIndicatorData."
+          description: "momCode and indicatorTypeCode select the journal, as in queryIndicatorData."
+        elemCode:
+          type: string
+          description: Optional point. Combined with elemCodes. Omitted means every
+            point in the journal.
+        elemCodes:
+          type: array
+          description: Optional points. Omitted means every point in the journal.
+          items:
+            type: string
+            description: Optional points. Omitted means every point in the journal.
+        indicators:
+          type: array
+          description: Optional journal columns to clear. Omitted means delete the
+            matching rows.
+          items:
+            type: string
+            description: Optional journal columns to clear. Omitted means delete the
+              matching rows.
+        from:
+          type: string
+          description: "Optional inclusive start, ISO-8601. Omit for no lower bound."
+          format: date-time
+        to:
+          type: string
+          description: "Optional inclusive end, ISO-8601. Omit for no upper bound.\
+            \ Either bound, both, or neither."
+          format: date-time
+    DeleteIndicatorDataResponse:
+      type: object
+      properties:
+        deletedRows:
+          type: integer
+          description: Rows removed from the journal.
+          format: int32
+        clearedRows:
+          type: integer
+          description: Rows whose requested indicator columns were set to null. A
+            row with no remaining values is then removed and counted in deletedRows.
+          format: int32
     CreateReportRequest:
       required:
       - fromDate
@@ -1127,6 +1667,17 @@ components:
         mdate:
           type: string
           format: date-time
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/LogEntry'
+    SqlLogState:
+      type: object
+      properties:
+        jobsEnabled:
+          type: boolean
+        routineEnabled:
+          type: boolean
     ElementStateDto:
       type: object
       properties:
@@ -1193,43 +1744,69 @@ components:
           format: date-time
         location:
           $ref: '#/components/schemas/Location'
-    DeviationDto:
+    Job:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
         code:
+          type: string
+        name:
           type: string
         description:
           type: string
-        elemCode:
+        implementationClass:
           type: string
-        indicatorCode:
+        cron:
           type: string
-        dimensions:
-          type: object
-          additionalProperties:
-            type: string
-        typeCode:
+        zone:
           type: string
-        statusCode:
+        scheduled:
+          type: boolean
+        nextScheduledAt:
           type: string
-        startTime:
+        activeRunId:
           type: string
-          format: date-time
-        endTime:
+        lastRun:
+          $ref: '#/components/schemas/Run'
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Parameter'
+    Parameter:
+      type: object
+      properties:
+        code:
           type: string
-          format: date-time
-        createdAt:
+        name:
           type: string
-          format: date-time
-        updatedAt:
+        defaultValue:
           type: string
-          format: date-time
-        incidentId:
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParameterValue'
+    ParameterValue:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+    Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Run'
+        total:
           type: integer
           format: int64
+        offset:
+          type: integer
+          format: int32
+        limit:
+          type: integer
+          format: int32
     GetIncidentByIdResponse:
       type: object
       properties:
@@ -1323,34 +1900,3 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ControlAreaDto'
-    ConclusionDto:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        code:
-          type: string
-        description:
-          type: string
-        statusCode:
-          type: string
-        docId:
-          type: integer
-          format: int64
-        createdAt:
-          type: string
-          format: date-time
-        updatedAt:
-          type: string
-          format: date-time
-    GetConclusionsResponse:
-      type: object
-      properties:
-        total:
-          type: integer
-          format: int64
-        rows:
-          type: array
-          items:
-            $ref: '#/components/schemas/ConclusionDto'

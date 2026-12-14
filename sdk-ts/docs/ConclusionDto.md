@@ -13,6 +13,7 @@ Name | Type
 `docId` | number
 `createdAt` | Date
 `updatedAt` | Date
+`counts` | [ConclusionCounts](ConclusionCounts.md)
 
 ## Example
 
@@ -28,6 +29,7 @@ const example = {
   "docId": null,
   "createdAt": null,
   "updatedAt": null,
+  "counts": null,
 } satisfies ConclusionDto
 
 console.log(example)

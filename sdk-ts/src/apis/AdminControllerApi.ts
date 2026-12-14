@@ -14,6 +14,18 @@
 
 
 import * as runtime from '../runtime';
+import type {
+  SqlLogState,
+} from '../models/index';
+import {
+    SqlLogStateFromJSON,
+    SqlLogStateToJSON,
+} from '../models/index';
+
+export interface SqlLogRequest {
+    jobsEnabled?: boolean;
+    routineEnabled?: boolean;
+}
 
 /**
  * 
@@ -44,6 +56,68 @@ export class AdminControllerApi extends runtime.BaseAPI {
      */
     async reloadObjectSources(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.reloadObjectSourcesRaw(initOverrides);
+    }
+
+    /**
+     */
+    async sqlLogRaw(requestParameters: SqlLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqlLogState>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['jobsEnabled'] != null) {
+            queryParameters['jobsEnabled'] = requestParameters['jobsEnabled'];
+        }
+
+        if (requestParameters['routineEnabled'] != null) {
+            queryParameters['routineEnabled'] = requestParameters['routineEnabled'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/admin/sqlLog`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SqlLogStateFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async sqlLog(requestParameters: SqlLogRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqlLogState> {
+        const response = await this.sqlLogRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async sqlLog1Raw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqlLogState>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/admin/sqlLog`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SqlLogStateFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async sqlLog1(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqlLogState> {
+        const response = await this.sqlLog1Raw(initOverrides);
+        return await response.value();
     }
 
 }

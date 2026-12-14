@@ -85,6 +85,18 @@ export interface GetIncidentsRequest {
      * @memberof GetIncidentsRequest
      */
     hasConclusions?: boolean;
+    /**
+     * Optional deviation code. Returns the incident that owns this deviation.
+     * @type {string}
+     * @memberof GetIncidentsRequest
+     */
+    deviationCode?: string;
+    /**
+     * Optional conclusion code. Returns incidents linked to this conclusion.
+     * @type {string}
+     * @memberof GetIncidentsRequest
+     */
+    conclusionCode?: string;
 }
 
 /**
@@ -116,6 +128,8 @@ export function GetIncidentsRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'limit': json['limit'] == null ? undefined : json['limit'],
         'excludeStatusCodes': json['excludeStatusCodes'] == null ? undefined : json['excludeStatusCodes'],
         'hasConclusions': json['hasConclusions'] == null ? undefined : json['hasConclusions'],
+        'deviationCode': json['deviationCode'] == null ? undefined : json['deviationCode'],
+        'conclusionCode': json['conclusionCode'] == null ? undefined : json['conclusionCode'],
     };
 }
 
@@ -141,6 +155,8 @@ export function GetIncidentsRequestToJSONTyped(value?: GetIncidentsRequest | nul
         'limit': value['limit'],
         'excludeStatusCodes': value['excludeStatusCodes'],
         'hasConclusions': value['hasConclusions'],
+        'deviationCode': value['deviationCode'],
+        'conclusionCode': value['conclusionCode'],
     };
 }
 

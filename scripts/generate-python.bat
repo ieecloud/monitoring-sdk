@@ -1,14 +1,14 @@
 @echo off
 
-set SPEC=..\openapi\solver-hub.yaml
+set SPEC=..\openapi\api-docs.yaml
 set OUTPUT=..\sdk-python
 
 echo Cleaning sdk-python...
-rmdir /s /q %OUTPUT%
+if exist %OUTPUT% rmdir /s /q %OUTPUT%
 
 echo Generating Python SDK...
 
-java -jar ..\tools\openapi-generator-cli.jar generate ^
+java -jar ..\tools\openapi-generator-cli-7.19.0.jar generate ^
   -i %SPEC% ^
   -g python ^
   -o %OUTPUT% ^

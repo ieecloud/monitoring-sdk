@@ -5,10 +5,12 @@ All URIs are relative to *http://localhost:8281/monitoring*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**createReport**](MonitoringApi.md#createreportoperation) | **POST** /api/createReport |  |
+| [**deleteIndicatorData**](MonitoringApi.md#deleteindicatordataoperation) | **POST** /api/deleteIndicatorData |  |
 | [**deleteReportByCode**](MonitoringApi.md#deletereportbycode) | **POST** /api/deleteReportByCode |  |
 | [**downloadReport**](MonitoringApi.md#downloadreport) | **GET** /api/downloadReport |  |
 | [**getConclusionById**](MonitoringApi.md#getconclusionbyid) | **GET** /api/getConclusionById |  |
-| [**getConclusions**](MonitoringApi.md#getconclusions) | **GET** /api/getConclusions |  |
+| [**getConclusions**](MonitoringApi.md#getconclusionsoperation) | **POST** /api/getConclusions |  |
+| [**getConclusions1**](MonitoringApi.md#getconclusions1) | **GET** /api/getConclusions |  |
 | [**getControlAreas**](MonitoringApi.md#getcontrolareas) | **GET** /api/getControlAreas |  |
 | [**getDeviationById**](MonitoringApi.md#getdeviationbyid) | **GET** /api/getDeviationById |  |
 | [**getDeviations**](MonitoringApi.md#getdeviations) | **GET** /api/getDeviations |  |
@@ -17,6 +19,9 @@ All URIs are relative to *http://localhost:8281/monitoring*
 | [**getIncidentById**](MonitoringApi.md#getincidentbyid) | **GET** /api/getIncidentById |  |
 | [**getIncidents**](MonitoringApi.md#getincidentsoperation) | **POST** /api/getIncidents |  |
 | [**getIndicatorDataFreshness**](MonitoringApi.md#getindicatordatafreshness) | **POST** /api/getIndicatorDataFreshness |  |
+| [**getJobLog**](MonitoringApi.md#getjoblog) | **GET** /api/getJobLog |  |
+| [**getJobRun**](MonitoringApi.md#getjobrun) | **GET** /api/getJobRun |  |
+| [**getJobs**](MonitoringApi.md#getjobs) | **GET** /api/getJobs |  |
 | [**getLatestIndicatorDataWithThresholds**](MonitoringApi.md#getlatestindicatordatawiththresholds) | **POST** /api/getLatestIndicatorDataWithThresholds |  |
 | [**getObjects**](MonitoringApi.md#getobjects) | **GET** /api/getObjects |  |
 | [**getReportByCode**](MonitoringApi.md#getreportbycode) | **GET** /api/getReportByCode |  |
@@ -27,6 +32,9 @@ All URIs are relative to *http://localhost:8281/monitoring*
 | [**queryControlAreaThresholds**](MonitoringApi.md#querycontrolareathresholdsoperation) | **POST** /api/queryControlAreaThresholds |  |
 | [**queryIndicatorData**](MonitoringApi.md#queryindicatordataoperation) | **POST** /api/queryIndicatorData |  |
 | [**searchEvents**](MonitoringApi.md#searchevents) | **POST** /api/searchEvents |  |
+| [**startJob**](MonitoringApi.md#startjob) | **POST** /api/startJob |  |
+| [**updateDeviationStatus**](MonitoringApi.md#updatedeviationstatusoperation) | **POST** /api/updateDeviationStatus |  |
+| [**updateIncidentStatus**](MonitoringApi.md#updateincidentstatusoperation) | **POST** /api/updateIncidentStatus |  |
 
 
 
@@ -76,6 +84,71 @@ example().catch(console.error);
 ### Return type
 
 [**ReportDto**](ReportDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## deleteIndicatorData
+
+> DeleteIndicatorDataResponse deleteIndicatorData(deleteIndicatorDataRequest)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { DeleteIndicatorDataOperationRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // DeleteIndicatorDataRequest
+    deleteIndicatorDataRequest: ...,
+  } satisfies DeleteIndicatorDataOperationRequest;
+
+  try {
+    const data = await api.deleteIndicatorData(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **deleteIndicatorDataRequest** | [DeleteIndicatorDataRequest](DeleteIndicatorDataRequest.md) |  | |
+
+### Return type
+
+[**DeleteIndicatorDataResponse**](DeleteIndicatorDataResponse.md)
 
 ### Authorization
 
@@ -304,7 +377,7 @@ No authorization required
 
 ## getConclusions
 
-> GetConclusionsResponse getConclusions(objCode, incidentCode, offset, limit)
+> GetConclusionsResponse getConclusions(getConclusionsRequest)
 
 
 
@@ -315,22 +388,16 @@ import {
   Configuration,
   MonitoringApi,
 } from '@iee/monitoring-sdk';
-import type { GetConclusionsRequest } from '@iee/monitoring-sdk';
+import type { GetConclusionsOperationRequest } from '@iee/monitoring-sdk';
 
 async function example() {
   console.log("🚀 Testing @iee/monitoring-sdk SDK...");
   const api = new MonitoringApi();
 
   const body = {
-    // string
-    objCode: objCode_example,
-    // string
-    incidentCode: incidentCode_example,
-    // number (optional)
-    offset: 56,
-    // number (optional)
-    limit: 56,
-  } satisfies GetConclusionsRequest;
+    // GetConclusionsRequest
+    getConclusionsRequest: ...,
+  } satisfies GetConclusionsOperationRequest;
 
   try {
     const data = await api.getConclusions(body);
@@ -349,8 +416,79 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **getConclusionsRequest** | [GetConclusionsRequest](GetConclusionsRequest.md) |  | |
+
+### Return type
+
+[**GetConclusionsResponse**](GetConclusionsResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getConclusions1
+
+> GetConclusionsResponse getConclusions1(objCode, incidentCode, offset, limit)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { GetConclusions1Request } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // string
+    objCode: objCode_example,
+    // string (optional)
+    incidentCode: incidentCode_example,
+    // number (optional)
+    offset: 56,
+    // number (optional)
+    limit: 56,
+  } satisfies GetConclusions1Request;
+
+  try {
+    const data = await api.getConclusions1(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
 | **objCode** | `string` |  | [Defaults to `undefined`] |
-| **incidentCode** | `string` |  | [Defaults to `undefined`] |
+| **incidentCode** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **offset** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 
@@ -903,6 +1041,222 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getJobLog
+
+> Page getJobLog(objCode, code, status, sort, direction, offset, limit)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { GetJobLogRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // string
+    objCode: objCode_example,
+    // string (optional)
+    code: code_example,
+    // Set<'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED'> (optional)
+    status: ...,
+    // 'requestedAt' | 'startedAt' | 'finishedAt' | 'status' | 'progress' (optional)
+    sort: sort_example,
+    // 'ASC' | 'DESC' (optional)
+    direction: direction_example,
+    // number (optional)
+    offset: 56,
+    // number (optional)
+    limit: 56,
+  } satisfies GetJobLogRequest;
+
+  try {
+    const data = await api.getJobLog(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **objCode** | `string` |  | [Defaults to `undefined`] |
+| **code** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **status** | `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED` |  | [Optional] [Enum: QUEUED, RUNNING, SUCCEEDED, FAILED] |
+| **sort** | `requestedAt`, `startedAt`, `finishedAt`, `status`, `progress` |  | [Optional] [Defaults to `&#39;requestedAt&#39;`] [Enum: requestedAt, startedAt, finishedAt, status, progress] |
+| **direction** | `ASC`, `DESC` |  | [Optional] [Defaults to `&#39;DESC&#39;`] [Enum: ASC, DESC] |
+| **offset** | `number` |  | [Optional] [Defaults to `0`] |
+| **limit** | `number` |  | [Optional] [Defaults to `50`] |
+
+### Return type
+
+[**Page**](Page.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getJobRun
+
+> Run getJobRun(objCode, id)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { GetJobRunRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // string
+    objCode: objCode_example,
+    // string
+    id: id_example,
+  } satisfies GetJobRunRequest;
+
+  try {
+    const data = await api.getJobRun(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **objCode** | `string` |  | [Defaults to `undefined`] |
+| **id** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**Run**](Run.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getJobs
+
+> Array&lt;Job&gt; getJobs(objCode)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { GetJobsRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // string
+    objCode: objCode_example,
+  } satisfies GetJobsRequest;
+
+  try {
+    const data = await api.getJobs(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **objCode** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;Job&gt;**](Job.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 
@@ -1546,6 +1900,201 @@ example().catch(console.error);
 ### Return type
 
 [**EventSearchResponse**](EventSearchResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## startJob
+
+> Run startJob(request)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { StartJobRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // { [key: string]: string; }
+    request: ...,
+  } satisfies StartJobRequest;
+
+  try {
+    const data = await api.startJob(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **request** | `{ [key: string]: string; }` |  | |
+
+### Return type
+
+[**Run**](Run.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateDeviationStatus
+
+> DeviationDto updateDeviationStatus(updateDeviationStatusRequest)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { UpdateDeviationStatusOperationRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // UpdateDeviationStatusRequest
+    updateDeviationStatusRequest: ...,
+  } satisfies UpdateDeviationStatusOperationRequest;
+
+  try {
+    const data = await api.updateDeviationStatus(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateDeviationStatusRequest** | [UpdateDeviationStatusRequest](UpdateDeviationStatusRequest.md) |  | |
+
+### Return type
+
+[**DeviationDto**](DeviationDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateIncidentStatus
+
+> IncidentDto updateIncidentStatus(updateIncidentStatusRequest)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MonitoringApi,
+} from '@iee/monitoring-sdk';
+import type { UpdateIncidentStatusOperationRequest } from '@iee/monitoring-sdk';
+
+async function example() {
+  console.log("🚀 Testing @iee/monitoring-sdk SDK...");
+  const api = new MonitoringApi();
+
+  const body = {
+    // UpdateIncidentStatusRequest
+    updateIncidentStatusRequest: ...,
+  } satisfies UpdateIncidentStatusOperationRequest;
+
+  try {
+    const data = await api.updateIncidentStatus(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateIncidentStatusRequest** | [UpdateIncidentStatusRequest](UpdateIncidentStatusRequest.md) |  | |
+
+### Return type
+
+[**IncidentDto**](IncidentDto.md)
 
 ### Authorization
 

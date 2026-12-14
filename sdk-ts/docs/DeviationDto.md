@@ -14,6 +14,7 @@ Name | Type
 `dimensions` | { [key: string]: string; }
 `typeCode` | string
 `statusCode` | string
+`severityCode` | string
 `startTime` | Date
 `endTime` | Date
 `createdAt` | Date
@@ -35,6 +36,7 @@ const example = {
   "dimensions": null,
   "typeCode": null,
   "statusCode": null,
+  "severityCode": null,
   "startTime": null,
   "endTime": null,
   "createdAt": null,

@@ -32,19 +32,19 @@ export interface PutIndicatorDataRequest {
      */
     elemCode?: string;
     /**
-     * 
+     * momCode and indicatorTypeCode select the journal, as in queryIndicatorData.
      * @type {{ [key: string]: string; }}
      * @memberof PutIndicatorDataRequest
      */
     dimensions?: { [key: string]: string; };
     /**
-     * 
+     * Journal columns to write, in the same order as the values of each data row.
      * @type {Array<string>}
      * @memberof PutIndicatorDataRequest
      */
     indicators?: Array<string>;
     /**
-     * 
+     * Rows [time, value...]. Time is ISO-8601. Values follow indicators and use the display units returned by queryIndicatorData.
      * @type {Array<Array<object>>}
      * @memberof PutIndicatorDataRequest
      */

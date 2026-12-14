@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ConclusionCounts } from './ConclusionCounts';
+import {
+    ConclusionCountsFromJSON,
+    ConclusionCountsFromJSONTyped,
+    ConclusionCountsToJSON,
+    ConclusionCountsToJSONTyped,
+} from './ConclusionCounts';
+
 /**
  * 
  * @export
@@ -61,6 +69,12 @@ export interface ConclusionDto {
      * @memberof ConclusionDto
      */
     updatedAt?: Date;
+    /**
+     * 
+     * @type {ConclusionCounts}
+     * @memberof ConclusionDto
+     */
+    counts?: ConclusionCounts;
 }
 
 /**
@@ -87,6 +101,7 @@ export function ConclusionDtoFromJSONTyped(json: any, ignoreDiscriminator: boole
         'docId': json['docId'] == null ? undefined : json['docId'],
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
         'updatedAt': json['updatedAt'] == null ? undefined : (new Date(json['updatedAt'])),
+        'counts': json['counts'] == null ? undefined : ConclusionCountsFromJSON(json['counts']),
     };
 }
 
@@ -108,6 +123,7 @@ export function ConclusionDtoToJSONTyped(value?: ConclusionDto | null, ignoreDis
         'docId': value['docId'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
+        'counts': ConclusionCountsToJSON(value['counts']),
     };
 }
 

@@ -18,21 +18,27 @@ import type {
   ConclusionDto,
   ControlAreasResponse,
   CreateReportRequest,
+  DeleteIndicatorDataRequest,
+  DeleteIndicatorDataResponse,
   DeviationDto,
   EventDto,
   EventFacetsResponse,
   EventSearchRequest,
   EventSearchResponse,
+  GetConclusionsRequest,
   GetConclusionsResponse,
   GetDeviationsResponse,
   GetIncidentByIdResponse,
   GetIncidentsRequest,
   GetIncidentsResponse,
   GetStatesResponse,
+  IncidentDto,
   IndicatorDataFreshnessResponse,
+  Job,
   LatestIndicatorDataRequest,
   LatestIndicatorDataResponse,
   ObjectListRow,
+  Page,
   PutIndicatorDataRequest,
   QueryControlAreaThresholdCoverageRequest,
   QueryControlAreaThresholdCoverageResponse,
@@ -42,6 +48,9 @@ import type {
   QueryIndicatorDataResponse,
   ReportDto,
   ReportListDto,
+  Run,
+  UpdateDeviationStatusRequest,
+  UpdateIncidentStatusRequest,
 } from '../models/index';
 import {
     ConclusionDtoFromJSON,
@@ -50,6 +59,10 @@ import {
     ControlAreasResponseToJSON,
     CreateReportRequestFromJSON,
     CreateReportRequestToJSON,
+    DeleteIndicatorDataRequestFromJSON,
+    DeleteIndicatorDataRequestToJSON,
+    DeleteIndicatorDataResponseFromJSON,
+    DeleteIndicatorDataResponseToJSON,
     DeviationDtoFromJSON,
     DeviationDtoToJSON,
     EventDtoFromJSON,
@@ -60,6 +73,8 @@ import {
     EventSearchRequestToJSON,
     EventSearchResponseFromJSON,
     EventSearchResponseToJSON,
+    GetConclusionsRequestFromJSON,
+    GetConclusionsRequestToJSON,
     GetConclusionsResponseFromJSON,
     GetConclusionsResponseToJSON,
     GetDeviationsResponseFromJSON,
@@ -72,14 +87,20 @@ import {
     GetIncidentsResponseToJSON,
     GetStatesResponseFromJSON,
     GetStatesResponseToJSON,
+    IncidentDtoFromJSON,
+    IncidentDtoToJSON,
     IndicatorDataFreshnessResponseFromJSON,
     IndicatorDataFreshnessResponseToJSON,
+    JobFromJSON,
+    JobToJSON,
     LatestIndicatorDataRequestFromJSON,
     LatestIndicatorDataRequestToJSON,
     LatestIndicatorDataResponseFromJSON,
     LatestIndicatorDataResponseToJSON,
     ObjectListRowFromJSON,
     ObjectListRowToJSON,
+    PageFromJSON,
+    PageToJSON,
     PutIndicatorDataRequestFromJSON,
     PutIndicatorDataRequestToJSON,
     QueryControlAreaThresholdCoverageRequestFromJSON,
@@ -98,10 +119,20 @@ import {
     ReportDtoToJSON,
     ReportListDtoFromJSON,
     ReportListDtoToJSON,
+    RunFromJSON,
+    RunToJSON,
+    UpdateDeviationStatusRequestFromJSON,
+    UpdateDeviationStatusRequestToJSON,
+    UpdateIncidentStatusRequestFromJSON,
+    UpdateIncidentStatusRequestToJSON,
 } from '../models/index';
 
 export interface CreateReportOperationRequest {
     createReportRequest: CreateReportRequest;
+}
+
+export interface DeleteIndicatorDataOperationRequest {
+    deleteIndicatorDataRequest: DeleteIndicatorDataRequest;
 }
 
 export interface DeleteReportByCodeRequest {
@@ -120,9 +151,13 @@ export interface GetConclusionByIdRequest {
     id: number;
 }
 
-export interface GetConclusionsRequest {
+export interface GetConclusionsOperationRequest {
+    getConclusionsRequest: GetConclusionsRequest;
+}
+
+export interface GetConclusions1Request {
     objCode: string;
-    incidentCode: string;
+    incidentCode?: string;
     offset?: number;
     limit?: number;
 }
@@ -165,6 +200,25 @@ export interface GetIndicatorDataFreshnessRequest {
     latestIndicatorDataRequest: LatestIndicatorDataRequest;
 }
 
+export interface GetJobLogRequest {
+    objCode: string;
+    code?: string;
+    status?: Set<GetJobLogStatusEnum>;
+    sort?: GetJobLogSortEnum;
+    direction?: GetJobLogDirectionEnum;
+    offset?: number;
+    limit?: number;
+}
+
+export interface GetJobRunRequest {
+    objCode: string;
+    id: string;
+}
+
+export interface GetJobsRequest {
+    objCode: string;
+}
+
 export interface GetLatestIndicatorDataWithThresholdsRequest {
     latestIndicatorDataRequest: LatestIndicatorDataRequest;
 }
@@ -202,6 +256,18 @@ export interface QueryIndicatorDataOperationRequest {
 
 export interface SearchEventsRequest {
     eventSearchRequest: EventSearchRequest;
+}
+
+export interface StartJobRequest {
+    request: { [key: string]: string; };
+}
+
+export interface UpdateDeviationStatusOperationRequest {
+    updateDeviationStatusRequest: UpdateDeviationStatusRequest;
+}
+
+export interface UpdateIncidentStatusOperationRequest {
+    updateIncidentStatusRequest: UpdateIncidentStatusRequest;
 }
 
 /**
@@ -243,6 +309,43 @@ export class MonitoringApi extends runtime.BaseAPI {
      */
     async createReport(requestParameters: CreateReportOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportDto> {
         const response = await this.createReportRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async deleteIndicatorDataRaw(requestParameters: DeleteIndicatorDataOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteIndicatorDataResponse>> {
+        if (requestParameters['deleteIndicatorDataRequest'] == null) {
+            throw new runtime.RequiredError(
+                'deleteIndicatorDataRequest',
+                'Required parameter "deleteIndicatorDataRequest" was null or undefined when calling deleteIndicatorData().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/deleteIndicatorData`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DeleteIndicatorDataRequestToJSON(requestParameters['deleteIndicatorDataRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeleteIndicatorDataResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async deleteIndicatorData(requestParameters: DeleteIndicatorDataOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteIndicatorDataResponse> {
+        const response = await this.deleteIndicatorDataRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -410,18 +513,48 @@ export class MonitoringApi extends runtime.BaseAPI {
 
     /**
      */
-    async getConclusionsRaw(requestParameters: GetConclusionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetConclusionsResponse>> {
-        if (requestParameters['objCode'] == null) {
+    async getConclusionsRaw(requestParameters: GetConclusionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetConclusionsResponse>> {
+        if (requestParameters['getConclusionsRequest'] == null) {
             throw new runtime.RequiredError(
-                'objCode',
-                'Required parameter "objCode" was null or undefined when calling getConclusions().'
+                'getConclusionsRequest',
+                'Required parameter "getConclusionsRequest" was null or undefined when calling getConclusions().'
             );
         }
 
-        if (requestParameters['incidentCode'] == null) {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/getConclusions`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GetConclusionsRequestToJSON(requestParameters['getConclusionsRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetConclusionsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getConclusions(requestParameters: GetConclusionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetConclusionsResponse> {
+        const response = await this.getConclusionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async getConclusions1Raw(requestParameters: GetConclusions1Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetConclusionsResponse>> {
+        if (requestParameters['objCode'] == null) {
             throw new runtime.RequiredError(
-                'incidentCode',
-                'Required parameter "incidentCode" was null or undefined when calling getConclusions().'
+                'objCode',
+                'Required parameter "objCode" was null or undefined when calling getConclusions1().'
             );
         }
 
@@ -460,8 +593,8 @@ export class MonitoringApi extends runtime.BaseAPI {
 
     /**
      */
-    async getConclusions(requestParameters: GetConclusionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetConclusionsResponse> {
-        const response = await this.getConclusionsRaw(requestParameters, initOverrides);
+    async getConclusions1(requestParameters: GetConclusions1Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetConclusionsResponse> {
+        const response = await this.getConclusions1Raw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -809,6 +942,155 @@ export class MonitoringApi extends runtime.BaseAPI {
      */
     async getIndicatorDataFreshness(requestParameters: GetIndicatorDataFreshnessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IndicatorDataFreshnessResponse> {
         const response = await this.getIndicatorDataFreshnessRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async getJobLogRaw(requestParameters: GetJobLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Page>> {
+        if (requestParameters['objCode'] == null) {
+            throw new runtime.RequiredError(
+                'objCode',
+                'Required parameter "objCode" was null or undefined when calling getJobLog().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['objCode'] != null) {
+            queryParameters['objCode'] = requestParameters['objCode'];
+        }
+
+        if (requestParameters['code'] != null) {
+            queryParameters['code'] = requestParameters['code'];
+        }
+
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+
+        if (requestParameters['sort'] != null) {
+            queryParameters['sort'] = requestParameters['sort'];
+        }
+
+        if (requestParameters['direction'] != null) {
+            queryParameters['direction'] = requestParameters['direction'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/getJobLog`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PageFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getJobLog(requestParameters: GetJobLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Page> {
+        const response = await this.getJobLogRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async getJobRunRaw(requestParameters: GetJobRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Run>> {
+        if (requestParameters['objCode'] == null) {
+            throw new runtime.RequiredError(
+                'objCode',
+                'Required parameter "objCode" was null or undefined when calling getJobRun().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getJobRun().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['objCode'] != null) {
+            queryParameters['objCode'] = requestParameters['objCode'];
+        }
+
+        if (requestParameters['id'] != null) {
+            queryParameters['id'] = requestParameters['id'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/getJobRun`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RunFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getJobRun(requestParameters: GetJobRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Run> {
+        const response = await this.getJobRunRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async getJobsRaw(requestParameters: GetJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Job>>> {
+        if (requestParameters['objCode'] == null) {
+            throw new runtime.RequiredError(
+                'objCode',
+                'Required parameter "objCode" was null or undefined when calling getJobs().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['objCode'] != null) {
+            queryParameters['objCode'] = requestParameters['objCode'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/getJobs`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(JobFromJSON));
+    }
+
+    /**
+     */
+    async getJobs(requestParameters: GetJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Job>> {
+        const response = await this.getJobsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1193,4 +1475,148 @@ export class MonitoringApi extends runtime.BaseAPI {
         return await response.value();
     }
 
+    /**
+     */
+    async startJobRaw(requestParameters: StartJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Run>> {
+        if (requestParameters['request'] == null) {
+            throw new runtime.RequiredError(
+                'request',
+                'Required parameter "request" was null or undefined when calling startJob().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['request'] != null) {
+            for (let key of Object.keys(requestParameters['request'])) {
+                queryParameters[key] = requestParameters['request'][key];
+            }
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/startJob`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RunFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async startJob(requestParameters: StartJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Run> {
+        const response = await this.startJobRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async updateDeviationStatusRaw(requestParameters: UpdateDeviationStatusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeviationDto>> {
+        if (requestParameters['updateDeviationStatusRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateDeviationStatusRequest',
+                'Required parameter "updateDeviationStatusRequest" was null or undefined when calling updateDeviationStatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/updateDeviationStatus`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateDeviationStatusRequestToJSON(requestParameters['updateDeviationStatusRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeviationDtoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async updateDeviationStatus(requestParameters: UpdateDeviationStatusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeviationDto> {
+        const response = await this.updateDeviationStatusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async updateIncidentStatusRaw(requestParameters: UpdateIncidentStatusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncidentDto>> {
+        if (requestParameters['updateIncidentStatusRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateIncidentStatusRequest',
+                'Required parameter "updateIncidentStatusRequest" was null or undefined when calling updateIncidentStatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/updateIncidentStatus`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateIncidentStatusRequestToJSON(requestParameters['updateIncidentStatusRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => IncidentDtoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async updateIncidentStatus(requestParameters: UpdateIncidentStatusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncidentDto> {
+        const response = await this.updateIncidentStatusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
+
+/**
+ * @export
+ */
+export const GetJobLogStatusEnum = {
+    Queued: 'QUEUED',
+    Running: 'RUNNING',
+    Succeeded: 'SUCCEEDED',
+    Failed: 'FAILED'
+} as const;
+export type GetJobLogStatusEnum = typeof GetJobLogStatusEnum[keyof typeof GetJobLogStatusEnum];
+/**
+ * @export
+ */
+export const GetJobLogSortEnum = {
+    RequestedAt: 'requestedAt',
+    StartedAt: 'startedAt',
+    FinishedAt: 'finishedAt',
+    Status: 'status',
+    Progress: 'progress'
+} as const;
+export type GetJobLogSortEnum = typeof GetJobLogSortEnum[keyof typeof GetJobLogSortEnum];
+/**
+ * @export
+ */
+export const GetJobLogDirectionEnum = {
+    Asc: 'ASC',
+    Desc: 'DESC'
+} as const;
+export type GetJobLogDirectionEnum = typeof GetJobLogDirectionEnum[keyof typeof GetJobLogDirectionEnum];
