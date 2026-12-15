@@ -60,7 +60,3 @@ PS C:\work\iee\git\solver-hub-sdk\scripts> .\generate-ts.bat
 cd C:\work\iee\git\solver-hub-sdk\sdk-ts
 npm run build
 npm install
-
-
-у меня есть solver-hub-sdk проект, мне надо сделать powershell/cmd скрипт в рут директории 
-который будет делать примерно следующее
