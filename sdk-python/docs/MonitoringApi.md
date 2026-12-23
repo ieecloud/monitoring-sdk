@@ -6,7 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_report**](MonitoringApi.md#create_report) | **POST** /api/createReport | 
 [**delete_indicator_data**](MonitoringApi.md#delete_indicator_data) | **POST** /api/deleteIndicatorData | 
+[**delete_media**](MonitoringApi.md#delete_media) | **POST** /api/deleteMedia | Удалить медиазаписи источника за период вместе с файлами
 [**delete_report_by_code**](MonitoringApi.md#delete_report_by_code) | **POST** /api/deleteReportByCode | 
+[**download_media**](MonitoringApi.md#download_media) | **GET** /api/downloadMedia | 
 [**download_report**](MonitoringApi.md#download_report) | **GET** /api/downloadReport | 
 [**get_conclusion_by_id**](MonitoringApi.md#get_conclusion_by_id) | **GET** /api/getConclusionById | 
 [**get_conclusions**](MonitoringApi.md#get_conclusions) | **POST** /api/getConclusions | 
@@ -14,6 +16,8 @@ Method | HTTP request | Description
 [**get_control_areas**](MonitoringApi.md#get_control_areas) | **GET** /api/getControlAreas | 
 [**get_deviation_by_id**](MonitoringApi.md#get_deviation_by_id) | **GET** /api/getDeviationById | 
 [**get_deviations**](MonitoringApi.md#get_deviations) | **GET** /api/getDeviations | 
+[**get_dictionaries**](MonitoringApi.md#get_dictionaries) | **GET** /api/getDictionaries | Справочники public.dict_* вместе со строками
+[**get_dictionary**](MonitoringApi.md#get_dictionary) | **GET** /api/getDictionary | Строки справочника dict_*. code — имя таблицы
 [**get_event_by_id**](MonitoringApi.md#get_event_by_id) | **GET** /api/getEventById | 
 [**get_event_facets**](MonitoringApi.md#get_event_facets) | **GET** /api/getEventFacets | 
 [**get_incident_by_id**](MonitoringApi.md#get_incident_by_id) | **GET** /api/getIncidentById | 
@@ -23,14 +27,17 @@ Method | HTTP request | Description
 [**get_job_run**](MonitoringApi.md#get_job_run) | **GET** /api/getJobRun | 
 [**get_jobs**](MonitoringApi.md#get_jobs) | **GET** /api/getJobs | 
 [**get_latest_indicator_data_with_thresholds**](MonitoringApi.md#get_latest_indicator_data_with_thresholds) | **POST** /api/getLatestIndicatorDataWithThresholds | 
+[**get_media**](MonitoringApi.md#get_media) | **GET** /api/getMedia | 
 [**get_objects**](MonitoringApi.md#get_objects) | **GET** /api/getObjects | 
 [**get_report_by_code**](MonitoringApi.md#get_report_by_code) | **GET** /api/getReportByCode | 
 [**get_reports**](MonitoringApi.md#get_reports) | **GET** /api/getReports | 
 [**get_states**](MonitoringApi.md#get_states) | **GET** /api/getStates | 
 [**put_indicator_data**](MonitoringApi.md#put_indicator_data) | **POST** /api/putIndicatorData | 
+[**put_media**](MonitoringApi.md#put_media) | **POST** /api/putMedia | Загрузить медиафайл в журнал и хранилище объекта
 [**query_control_area_threshold_coverage**](MonitoringApi.md#query_control_area_threshold_coverage) | **POST** /api/queryControlAreaThresholdCoverage | 
 [**query_control_area_thresholds**](MonitoringApi.md#query_control_area_thresholds) | **POST** /api/queryControlAreaThresholds | 
 [**query_indicator_data**](MonitoringApi.md#query_indicator_data) | **POST** /api/queryIndicatorData | 
+[**query_media**](MonitoringApi.md#query_media) | **POST** /api/queryMedia | 
 [**search_events**](MonitoringApi.md#search_events) | **POST** /api/searchEvents | 
 [**start_job**](MonitoringApi.md#start_job) | **POST** /api/startJob | 
 [**update_deviation_status**](MonitoringApi.md#update_deviation_status) | **POST** /api/updateDeviationStatus | 
@@ -165,6 +172,73 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **delete_media**
+> DeleteMediaResponse delete_media(delete_media_request)
+
+Удалить медиазаписи источника за период вместе с файлами
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.delete_media_request import DeleteMediaRequest
+from monitoring_sdk.models.delete_media_response import DeleteMediaResponse
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    delete_media_request = monitoring_sdk.DeleteMediaRequest() # DeleteMediaRequest | 
+
+    try:
+        # Удалить медиазаписи источника за период вместе с файлами
+        api_response = api_instance.delete_media(delete_media_request)
+        print("The response of MonitoringApi->delete_media:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->delete_media: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **delete_media_request** | [**DeleteMediaRequest**](DeleteMediaRequest.md)|  | 
+
+### Return type
+
+[**DeleteMediaResponse**](DeleteMediaResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **delete_report_by_code**
 > bool delete_report_by_code(obj_code, report_code)
 
@@ -220,6 +294,72 @@ No authorization required
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **download_media**
+> bytearray download_media(obj_code, id, thumb=thumb)
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    obj_code = 'obj_code_example' # str | 
+    id = 56 # int | 
+    thumb = False # bool |  (optional) (default to False)
+
+    try:
+        api_response = api_instance.download_media(obj_code, id, thumb=thumb)
+        print("The response of MonitoringApi->download_media:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->download_media: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **obj_code** | **str**|  | 
+ **id** | **int**|  | 
+ **thumb** | **bool**|  | [optional] [default to False]
+
+### Return type
+
+**bytearray**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
 
 ### HTTP response details
 
@@ -672,6 +812,140 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetDeviationsResponse**](GetDeviationsResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_dictionaries**
+> List[DictionaryDto] get_dictionaries(obj_code=obj_code)
+
+Справочники public.dict_* вместе со строками
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.dictionary_dto import DictionaryDto
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    obj_code = 'obj_code_example' # str |  (optional)
+
+    try:
+        # Справочники public.dict_* вместе со строками
+        api_response = api_instance.get_dictionaries(obj_code=obj_code)
+        print("The response of MonitoringApi->get_dictionaries:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->get_dictionaries: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **obj_code** | **str**|  | [optional] 
+
+### Return type
+
+[**List[DictionaryDto]**](DictionaryDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_dictionary**
+> List[DictionaryEntryDto] get_dictionary(obj_code, code)
+
+Строки справочника dict_*. code — имя таблицы
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.dictionary_entry_dto import DictionaryEntryDto
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    obj_code = 'obj_code_example' # str | 
+    code = 'code_example' # str | 
+
+    try:
+        # Строки справочника dict_*. code — имя таблицы
+        api_response = api_instance.get_dictionary(obj_code, code)
+        print("The response of MonitoringApi->get_dictionary:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->get_dictionary: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **obj_code** | **str**|  | 
+ **code** | **str**|  | 
+
+### Return type
+
+[**List[DictionaryEntryDto]**](DictionaryEntryDto.md)
 
 ### Authorization
 
@@ -1278,6 +1552,71 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_media**
+> MediaDto get_media(obj_code, id)
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.media_dto import MediaDto
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    obj_code = 'obj_code_example' # str | 
+    id = 56 # int | 
+
+    try:
+        api_response = api_instance.get_media(obj_code, id)
+        print("The response of MonitoringApi->get_media:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->get_media: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **obj_code** | **str**|  | 
+ **id** | **int**|  | 
+
+### Return type
+
+[**MediaDto**](MediaDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_objects**
 > List[ObjectListRow] get_objects()
 
@@ -1593,6 +1932,86 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **put_media**
+> MediaDto put_media(obj_code, source_code, media_type_code, file, elem_code=elem_code, description=description, extra_meta=extra_meta, event_time=event_time)
+
+Загрузить медиафайл в журнал и хранилище объекта
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.media_dto import MediaDto
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    obj_code = 'obj_code_example' # str | 
+    source_code = 'source_code_example' # str | 
+    media_type_code = 'media_type_code_example' # str | 
+    file = None # bytearray | 
+    elem_code = 'elem_code_example' # str |  (optional)
+    description = 'description_example' # str |  (optional)
+    extra_meta = 'extra_meta_example' # str |  (optional)
+    event_time = 'event_time_example' # str |  (optional)
+
+    try:
+        # Загрузить медиафайл в журнал и хранилище объекта
+        api_response = api_instance.put_media(obj_code, source_code, media_type_code, file, elem_code=elem_code, description=description, extra_meta=extra_meta, event_time=event_time)
+        print("The response of MonitoringApi->put_media:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->put_media: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **obj_code** | **str**|  | 
+ **source_code** | **str**|  | 
+ **media_type_code** | **str**|  | 
+ **file** | **bytearray**|  | 
+ **elem_code** | **str**|  | [optional] 
+ **description** | **str**|  | [optional] 
+ **extra_meta** | **str**|  | [optional] 
+ **event_time** | **str**|  | [optional] 
+
+### Return type
+
+[**MediaDto**](MediaDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **query_control_area_threshold_coverage**
 > QueryControlAreaThresholdCoverageResponse query_control_area_threshold_coverage(query_control_area_threshold_coverage_request)
 
@@ -1767,6 +2186,70 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**QueryIndicatorDataResponse**](QueryIndicatorDataResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **query_media**
+> QueryMediaResponse query_media(query_media_request)
+
+### Example
+
+
+```python
+import monitoring_sdk
+from monitoring_sdk.models.query_media_request import QueryMediaRequest
+from monitoring_sdk.models.query_media_response import QueryMediaResponse
+from monitoring_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8281/monitoring
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monitoring_sdk.Configuration(
+    host = "http://localhost:8281/monitoring"
+)
+
+
+# Enter a context with an instance of the API client
+with monitoring_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monitoring_sdk.MonitoringApi(api_client)
+    query_media_request = monitoring_sdk.QueryMediaRequest() # QueryMediaRequest | 
+
+    try:
+        api_response = api_instance.query_media(query_media_request)
+        print("The response of MonitoringApi->query_media:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MonitoringApi->query_media: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **query_media_request** | [**QueryMediaRequest**](QueryMediaRequest.md)|  | 
+
+### Return type
+
+[**QueryMediaResponse**](QueryMediaResponse.md)
 
 ### Authorization
 

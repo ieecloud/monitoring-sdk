@@ -38,8 +38,21 @@ class TestMonitoringApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_media(self) -> None:
+        """Test case for delete_media
+
+        Удалить медиазаписи источника за период вместе с файлами
+        """
+        pass
+
     def test_delete_report_by_code(self) -> None:
         """Test case for delete_report_by_code
+
+        """
+        pass
+
+    def test_download_media(self) -> None:
+        """Test case for download_media
 
         """
         pass
@@ -83,6 +96,20 @@ class TestMonitoringApi(unittest.TestCase):
     def test_get_deviations(self) -> None:
         """Test case for get_deviations
 
+        """
+        pass
+
+    def test_get_dictionaries(self) -> None:
+        """Test case for get_dictionaries
+
+        Справочники public.dict_* вместе со строками
+        """
+        pass
+
+    def test_get_dictionary(self) -> None:
+        """Test case for get_dictionary
+
+        Строки справочника dict_*. code — имя таблицы
         """
         pass
 
@@ -140,6 +167,12 @@ class TestMonitoringApi(unittest.TestCase):
         """
         pass
 
+    def test_get_media(self) -> None:
+        """Test case for get_media
+
+        """
+        pass
+
     def test_get_objects(self) -> None:
         """Test case for get_objects
 
@@ -170,6 +203,13 @@ class TestMonitoringApi(unittest.TestCase):
         """
         pass
 
+    def test_put_media(self) -> None:
+        """Test case for put_media
+
+        Загрузить медиафайл в журнал и хранилище объекта
+        """
+        pass
+
     def test_query_control_area_threshold_coverage(self) -> None:
         """Test case for query_control_area_threshold_coverage
 
@@ -184,6 +224,12 @@ class TestMonitoringApi(unittest.TestCase):
 
     def test_query_indicator_data(self) -> None:
         """Test case for query_indicator_data
+
+        """
+        pass
+
+    def test_query_media(self) -> None:
+        """Test case for query_media
 
         """
         pass

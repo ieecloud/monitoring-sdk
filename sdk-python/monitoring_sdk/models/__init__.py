@@ -25,7 +25,11 @@ from monitoring_sdk.models.control_areas_response import ControlAreasResponse
 from monitoring_sdk.models.create_report_request import CreateReportRequest
 from monitoring_sdk.models.delete_indicator_data_request import DeleteIndicatorDataRequest
 from monitoring_sdk.models.delete_indicator_data_response import DeleteIndicatorDataResponse
+from monitoring_sdk.models.delete_media_request import DeleteMediaRequest
+from monitoring_sdk.models.delete_media_response import DeleteMediaResponse
 from monitoring_sdk.models.deviation_dto import DeviationDto
+from monitoring_sdk.models.dictionary_dto import DictionaryDto
+from monitoring_sdk.models.dictionary_entry_dto import DictionaryEntryDto
 from monitoring_sdk.models.element_state_dto import ElementStateDto
 from monitoring_sdk.models.event_dto import EventDto
 from monitoring_sdk.models.event_facets_response import EventFacetsResponse
@@ -50,6 +54,7 @@ from monitoring_sdk.models.latest_indicator_data_request import LatestIndicatorD
 from monitoring_sdk.models.latest_indicator_data_response import LatestIndicatorDataResponse
 from monitoring_sdk.models.location import Location
 from monitoring_sdk.models.log_entry import LogEntry
+from monitoring_sdk.models.media_dto import MediaDto
 from monitoring_sdk.models.object_list_row import ObjectListRow
 from monitoring_sdk.models.page import Page
 from monitoring_sdk.models.parameter import Parameter
@@ -61,6 +66,8 @@ from monitoring_sdk.models.query_control_area_thresholds_request import QueryCon
 from monitoring_sdk.models.query_control_area_thresholds_response import QueryControlAreaThresholdsResponse
 from monitoring_sdk.models.query_indicator_data_request import QueryIndicatorDataRequest
 from monitoring_sdk.models.query_indicator_data_response import QueryIndicatorDataResponse
+from monitoring_sdk.models.query_media_request import QueryMediaRequest
+from monitoring_sdk.models.query_media_response import QueryMediaResponse
 from monitoring_sdk.models.report_dto import ReportDto
 from monitoring_sdk.models.report_list_dto import ReportListDto
 from monitoring_sdk.models.run import Run

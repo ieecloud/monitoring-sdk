@@ -41,7 +41,11 @@ __all__ = [
     "CreateReportRequest",
     "DeleteIndicatorDataRequest",
     "DeleteIndicatorDataResponse",
+    "DeleteMediaRequest",
+    "DeleteMediaResponse",
     "DeviationDto",
+    "DictionaryDto",
+    "DictionaryEntryDto",
     "ElementStateDto",
     "EventDto",
     "EventFacetsResponse",
@@ -66,6 +70,7 @@ __all__ = [
     "LatestIndicatorDataResponse",
     "Location",
     "LogEntry",
+    "MediaDto",
     "ObjectListRow",
     "Page",
     "Parameter",
@@ -77,6 +82,8 @@ __all__ = [
     "QueryControlAreaThresholdsResponse",
     "QueryIndicatorDataRequest",
     "QueryIndicatorDataResponse",
+    "QueryMediaRequest",
+    "QueryMediaResponse",
     "ReportDto",
     "ReportListDto",
     "Run",
@@ -116,7 +123,11 @@ from monitoring_sdk.models.control_areas_response import ControlAreasResponse as
 from monitoring_sdk.models.create_report_request import CreateReportRequest as CreateReportRequest
 from monitoring_sdk.models.delete_indicator_data_request import DeleteIndicatorDataRequest as DeleteIndicatorDataRequest
 from monitoring_sdk.models.delete_indicator_data_response import DeleteIndicatorDataResponse as DeleteIndicatorDataResponse
+from monitoring_sdk.models.delete_media_request import DeleteMediaRequest as DeleteMediaRequest
+from monitoring_sdk.models.delete_media_response import DeleteMediaResponse as DeleteMediaResponse
 from monitoring_sdk.models.deviation_dto import DeviationDto as DeviationDto
+from monitoring_sdk.models.dictionary_dto import DictionaryDto as DictionaryDto
+from monitoring_sdk.models.dictionary_entry_dto import DictionaryEntryDto as DictionaryEntryDto
 from monitoring_sdk.models.element_state_dto import ElementStateDto as ElementStateDto
 from monitoring_sdk.models.event_dto import EventDto as EventDto
 from monitoring_sdk.models.event_facets_response import EventFacetsResponse as EventFacetsResponse
@@ -141,6 +152,7 @@ from monitoring_sdk.models.latest_indicator_data_request import LatestIndicatorD
 from monitoring_sdk.models.latest_indicator_data_response import LatestIndicatorDataResponse as LatestIndicatorDataResponse
 from monitoring_sdk.models.location import Location as Location
 from monitoring_sdk.models.log_entry import LogEntry as LogEntry
+from monitoring_sdk.models.media_dto import MediaDto as MediaDto
 from monitoring_sdk.models.object_list_row import ObjectListRow as ObjectListRow
 from monitoring_sdk.models.page import Page as Page
 from monitoring_sdk.models.parameter import Parameter as Parameter
@@ -152,6 +164,8 @@ from monitoring_sdk.models.query_control_area_thresholds_request import QueryCon
 from monitoring_sdk.models.query_control_area_thresholds_response import QueryControlAreaThresholdsResponse as QueryControlAreaThresholdsResponse
 from monitoring_sdk.models.query_indicator_data_request import QueryIndicatorDataRequest as QueryIndicatorDataRequest
 from monitoring_sdk.models.query_indicator_data_response import QueryIndicatorDataResponse as QueryIndicatorDataResponse
+from monitoring_sdk.models.query_media_request import QueryMediaRequest as QueryMediaRequest
+from monitoring_sdk.models.query_media_response import QueryMediaResponse as QueryMediaResponse
 from monitoring_sdk.models.report_dto import ReportDto as ReportDto
 from monitoring_sdk.models.report_list_dto import ReportListDto as ReportListDto
 from monitoring_sdk.models.run import Run as Run

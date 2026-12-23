@@ -86,7 +86,9 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *MonitoringApi* | [**create_report**](docs/MonitoringApi.md#create_report) | **POST** /api/createReport | 
 *MonitoringApi* | [**delete_indicator_data**](docs/MonitoringApi.md#delete_indicator_data) | **POST** /api/deleteIndicatorData | 
+*MonitoringApi* | [**delete_media**](docs/MonitoringApi.md#delete_media) | **POST** /api/deleteMedia | Удалить медиазаписи источника за период вместе с файлами
 *MonitoringApi* | [**delete_report_by_code**](docs/MonitoringApi.md#delete_report_by_code) | **POST** /api/deleteReportByCode | 
+*MonitoringApi* | [**download_media**](docs/MonitoringApi.md#download_media) | **GET** /api/downloadMedia | 
 *MonitoringApi* | [**download_report**](docs/MonitoringApi.md#download_report) | **GET** /api/downloadReport | 
 *MonitoringApi* | [**get_conclusion_by_id**](docs/MonitoringApi.md#get_conclusion_by_id) | **GET** /api/getConclusionById | 
 *MonitoringApi* | [**get_conclusions**](docs/MonitoringApi.md#get_conclusions) | **POST** /api/getConclusions | 
@@ -94,6 +96,8 @@ Class | Method | HTTP request | Description
 *MonitoringApi* | [**get_control_areas**](docs/MonitoringApi.md#get_control_areas) | **GET** /api/getControlAreas | 
 *MonitoringApi* | [**get_deviation_by_id**](docs/MonitoringApi.md#get_deviation_by_id) | **GET** /api/getDeviationById | 
 *MonitoringApi* | [**get_deviations**](docs/MonitoringApi.md#get_deviations) | **GET** /api/getDeviations | 
+*MonitoringApi* | [**get_dictionaries**](docs/MonitoringApi.md#get_dictionaries) | **GET** /api/getDictionaries | Справочники public.dict_* вместе со строками
+*MonitoringApi* | [**get_dictionary**](docs/MonitoringApi.md#get_dictionary) | **GET** /api/getDictionary | Строки справочника dict_*. code — имя таблицы
 *MonitoringApi* | [**get_event_by_id**](docs/MonitoringApi.md#get_event_by_id) | **GET** /api/getEventById | 
 *MonitoringApi* | [**get_event_facets**](docs/MonitoringApi.md#get_event_facets) | **GET** /api/getEventFacets | 
 *MonitoringApi* | [**get_incident_by_id**](docs/MonitoringApi.md#get_incident_by_id) | **GET** /api/getIncidentById | 
@@ -103,14 +107,17 @@ Class | Method | HTTP request | Description
 *MonitoringApi* | [**get_job_run**](docs/MonitoringApi.md#get_job_run) | **GET** /api/getJobRun | 
 *MonitoringApi* | [**get_jobs**](docs/MonitoringApi.md#get_jobs) | **GET** /api/getJobs | 
 *MonitoringApi* | [**get_latest_indicator_data_with_thresholds**](docs/MonitoringApi.md#get_latest_indicator_data_with_thresholds) | **POST** /api/getLatestIndicatorDataWithThresholds | 
+*MonitoringApi* | [**get_media**](docs/MonitoringApi.md#get_media) | **GET** /api/getMedia | 
 *MonitoringApi* | [**get_objects**](docs/MonitoringApi.md#get_objects) | **GET** /api/getObjects | 
 *MonitoringApi* | [**get_report_by_code**](docs/MonitoringApi.md#get_report_by_code) | **GET** /api/getReportByCode | 
 *MonitoringApi* | [**get_reports**](docs/MonitoringApi.md#get_reports) | **GET** /api/getReports | 
 *MonitoringApi* | [**get_states**](docs/MonitoringApi.md#get_states) | **GET** /api/getStates | 
 *MonitoringApi* | [**put_indicator_data**](docs/MonitoringApi.md#put_indicator_data) | **POST** /api/putIndicatorData | 
+*MonitoringApi* | [**put_media**](docs/MonitoringApi.md#put_media) | **POST** /api/putMedia | Загрузить медиафайл в журнал и хранилище объекта
 *MonitoringApi* | [**query_control_area_threshold_coverage**](docs/MonitoringApi.md#query_control_area_threshold_coverage) | **POST** /api/queryControlAreaThresholdCoverage | 
 *MonitoringApi* | [**query_control_area_thresholds**](docs/MonitoringApi.md#query_control_area_thresholds) | **POST** /api/queryControlAreaThresholds | 
 *MonitoringApi* | [**query_indicator_data**](docs/MonitoringApi.md#query_indicator_data) | **POST** /api/queryIndicatorData | 
+*MonitoringApi* | [**query_media**](docs/MonitoringApi.md#query_media) | **POST** /api/queryMedia | 
 *MonitoringApi* | [**search_events**](docs/MonitoringApi.md#search_events) | **POST** /api/searchEvents | 
 *MonitoringApi* | [**start_job**](docs/MonitoringApi.md#start_job) | **POST** /api/startJob | 
 *MonitoringApi* | [**update_deviation_status**](docs/MonitoringApi.md#update_deviation_status) | **POST** /api/updateDeviationStatus | 
@@ -134,7 +141,11 @@ Class | Method | HTTP request | Description
  - [CreateReportRequest](docs/CreateReportRequest.md)
  - [DeleteIndicatorDataRequest](docs/DeleteIndicatorDataRequest.md)
  - [DeleteIndicatorDataResponse](docs/DeleteIndicatorDataResponse.md)
+ - [DeleteMediaRequest](docs/DeleteMediaRequest.md)
+ - [DeleteMediaResponse](docs/DeleteMediaResponse.md)
  - [DeviationDto](docs/DeviationDto.md)
+ - [DictionaryDto](docs/DictionaryDto.md)
+ - [DictionaryEntryDto](docs/DictionaryEntryDto.md)
  - [ElementStateDto](docs/ElementStateDto.md)
  - [EventDto](docs/EventDto.md)
  - [EventFacetsResponse](docs/EventFacetsResponse.md)
@@ -159,6 +170,7 @@ Class | Method | HTTP request | Description
  - [LatestIndicatorDataResponse](docs/LatestIndicatorDataResponse.md)
  - [Location](docs/Location.md)
  - [LogEntry](docs/LogEntry.md)
+ - [MediaDto](docs/MediaDto.md)
  - [ObjectListRow](docs/ObjectListRow.md)
  - [Page](docs/Page.md)
  - [Parameter](docs/Parameter.md)
@@ -170,6 +182,8 @@ Class | Method | HTTP request | Description
  - [QueryControlAreaThresholdsResponse](docs/QueryControlAreaThresholdsResponse.md)
  - [QueryIndicatorDataRequest](docs/QueryIndicatorDataRequest.md)
  - [QueryIndicatorDataResponse](docs/QueryIndicatorDataResponse.md)
+ - [QueryMediaRequest](docs/QueryMediaRequest.md)
+ - [QueryMediaResponse](docs/QueryMediaResponse.md)
  - [ReportDto](docs/ReportDto.md)
  - [ReportListDto](docs/ReportListDto.md)
  - [Run](docs/Run.md)

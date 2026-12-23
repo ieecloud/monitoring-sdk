@@ -17,7 +17,11 @@ docs/ControlAreasResponse.md
 docs/CreateReportRequest.md
 docs/DeleteIndicatorDataRequest.md
 docs/DeleteIndicatorDataResponse.md
+docs/DeleteMediaRequest.md
+docs/DeleteMediaResponse.md
 docs/DeviationDto.md
+docs/DictionaryDto.md
+docs/DictionaryEntryDto.md
 docs/ElementStateDto.md
 docs/EventDto.md
 docs/EventFacetsResponse.md
@@ -42,6 +46,7 @@ docs/LatestIndicatorDataRequest.md
 docs/LatestIndicatorDataResponse.md
 docs/Location.md
 docs/LogEntry.md
+docs/MediaDto.md
 docs/MonitoringApi.md
 docs/ObjectListRow.md
 docs/Page.md
@@ -54,6 +59,8 @@ docs/QueryControlAreaThresholdsRequest.md
 docs/QueryControlAreaThresholdsResponse.md
 docs/QueryIndicatorDataRequest.md
 docs/QueryIndicatorDataResponse.md
+docs/QueryMediaRequest.md
+docs/QueryMediaResponse.md
 docs/ReportDto.md
 docs/ReportListDto.md
 docs/Run.md
@@ -85,7 +92,11 @@ monitoring_sdk/models/control_areas_response.py
 monitoring_sdk/models/create_report_request.py
 monitoring_sdk/models/delete_indicator_data_request.py
 monitoring_sdk/models/delete_indicator_data_response.py
+monitoring_sdk/models/delete_media_request.py
+monitoring_sdk/models/delete_media_response.py
 monitoring_sdk/models/deviation_dto.py
+monitoring_sdk/models/dictionary_dto.py
+monitoring_sdk/models/dictionary_entry_dto.py
 monitoring_sdk/models/element_state_dto.py
 monitoring_sdk/models/event_dto.py
 monitoring_sdk/models/event_facets_response.py
@@ -110,6 +121,7 @@ monitoring_sdk/models/latest_indicator_data_request.py
 monitoring_sdk/models/latest_indicator_data_response.py
 monitoring_sdk/models/location.py
 monitoring_sdk/models/log_entry.py
+monitoring_sdk/models/media_dto.py
 monitoring_sdk/models/object_list_row.py
 monitoring_sdk/models/page.py
 monitoring_sdk/models/parameter.py
@@ -121,6 +133,8 @@ monitoring_sdk/models/query_control_area_thresholds_request.py
 monitoring_sdk/models/query_control_area_thresholds_response.py
 monitoring_sdk/models/query_indicator_data_request.py
 monitoring_sdk/models/query_indicator_data_response.py
+monitoring_sdk/models/query_media_request.py
+monitoring_sdk/models/query_media_response.py
 monitoring_sdk/models/report_dto.py
 monitoring_sdk/models/report_list_dto.py
 monitoring_sdk/models/run.py
@@ -151,7 +165,11 @@ test/test_control_areas_response.py
 test/test_create_report_request.py
 test/test_delete_indicator_data_request.py
 test/test_delete_indicator_data_response.py
+test/test_delete_media_request.py
+test/test_delete_media_response.py
 test/test_deviation_dto.py
+test/test_dictionary_dto.py
+test/test_dictionary_entry_dto.py
 test/test_element_state_dto.py
 test/test_event_dto.py
 test/test_event_facets_response.py
@@ -176,6 +194,7 @@ test/test_latest_indicator_data_request.py
 test/test_latest_indicator_data_response.py
 test/test_location.py
 test/test_log_entry.py
+test/test_media_dto.py
 test/test_monitoring_api.py
 test/test_object_list_row.py
 test/test_page.py
@@ -188,6 +207,8 @@ test/test_query_control_area_thresholds_request.py
 test/test_query_control_area_thresholds_response.py
 test/test_query_indicator_data_request.py
 test/test_query_indicator_data_response.py
+test/test_query_media_request.py
+test/test_query_media_response.py
 test/test_report_dto.py
 test/test_report_list_dto.py
 test/test_run.py

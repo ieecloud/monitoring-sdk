@@ -30,7 +30,7 @@ class PutIndicatorDataRequest(BaseModel):
     elem_code: Optional[StrictStr] = Field(default=None, alias="elemCode")
     dimensions: Optional[Dict[str, StrictStr]] = Field(default=None, description="momCode and indicatorTypeCode select the journal, as in queryIndicatorData.")
     indicators: Optional[List[StrictStr]] = Field(default=None, description="Journal columns to write, in the same order as the values of each data row.")
-    data: Optional[List[List[Any]]] = Field(default=None, description="Rows [time, value...]. Time is ISO-8601. Values follow indicators and use the display units returned by queryIndicatorData.")
+    data: Optional[List[List[Dict[str, Any]]]] = Field(default=None, description="Rows [time, value...]. Time is ISO-8601. Values follow indicators and use the display units returned by queryIndicatorData.")
     __properties: ClassVar[List[str]] = ["objCode", "elemCode", "dimensions", "indicators", "data"]
 
     model_config = ConfigDict(
